@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>World on a Plate | Global Recipe Library</title>
+<style>
+:root{--bg:#fff8ef;--card:#fff;--ink:#2b2118;--mut:#7a6a5a;--acc:#d9541e;--line:#eadfce;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1511;--card:#271e18;--ink:#f5ebdd;--mut:#b5a493;--acc:#ff8a4c;--line:#3a2d24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1511;--card:#271e18;--ink:#f5ebdd;--mut:#b5a493;--acc:#ff8a4c;--line:#3a2d24;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{text-align:center;padding:40px 16px 22px;background:linear-gradient(135deg,#ff7a3d,#d9254e 55%,#6b2fa3);color:#fff;border-radius:0 0 32px 32px}#stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-family:system-ui,sans-serif;font-size:.85rem}#stats span{background:rgba(255,255,255,.2);padding:6px 14px;border-radius:20px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5dff8a;margin-right:6px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.25}}#hero{max-width:560px;margin:18px auto 0;background:rgba(255,255,255,.18);border-radius:18px;padding:14px;cursor:pointer;font-family:system-ui,sans-serif}#hero b{font-size:1.15rem}
+h1{margin:0;font-size:2.4rem}header p{margin:6px 0 0;font-family:system-ui,sans-serif;opacity:.9}
+.bar{max-width:760px;margin:16px auto;padding:0 16px;font-family:system-ui,sans-serif}
+#q{width:100%;padding:14px 18px;font-size:1rem;border:2px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#grid{max-width:1000px;margin:8px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,hsl(var(--h,20) 85% 55%/.2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.em{font-size:2.4rem}.card h3{margin:8px 0 2px}.meta{color:var(--mut);font-size:.85rem;font-family:system-ui,sans-serif}
+.veg,.nv{display:inline-block;width:12px;height:12px;border:2px solid;margin-right:6px;vertical-align:middle;position:relative}
+.veg{border-color:#2e9e44}.veg:after,.nv:after{content:"";position:absolute;inset:2px;border-radius:50%;background:#2e9e44}
+.nv{border-color:#b3261e}.nv:after{background:#b3261e}
+#empty{text-align:center;color:var(--mut);display:none;font-family:system-ui,sans-serif}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:5}
+.box{background:var(--card);max-width:680px;width:100%;border-radius:18px;padding:24px;position:relative}
+.x{position:absolute;top:12px;right:16px;font-size:1.6rem;background:none;border:0;color:var(--ink);cursor:pointer}
+.box h2{margin:0;color:var(--acc)}.box h4{margin:20px 0 8px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.sv{display:flex;align-items:center;gap:10px;font-family:system-ui,sans-serif;margin:10px 0}
+.sv button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1.1rem}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif}
+td{padding:7px 4px;border-bottom:1px dashed var(--line)}td:first-child{width:38%;font-weight:600;color:var(--acc)}
+ol{padding-left:20px;line-height:1.6}
+.vid{display:inline-block;margin-top:14px;background:var(--acc);color:#fff;text-decoration:none;padding:11px 20px;border-radius:26px;font-family:system-ui,sans-serif}
+.tip{background:var(--bg);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;font-family:system-ui,sans-serif;font-size:.92rem}
+nav{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:18px;padding:12px 5vw;background:var(--card);border-bottom:1px solid var(--line);font-family:system-ui,sans-serif}nav b{font-size:1.15rem;color:var(--acc)}nav .l{color:var(--mut);font-size:.9rem}#mode{margin-left:auto;font-size:.8rem;padding:5px 12px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.card{overflow:hidden}.card:hover .ph{transform:scale(1.06)}.ph{transition:transform .5s;width:calc(100% + 36px);margin:-18px -18px 10px;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:16px 16px 0 0}.hi{width:calc(100% + 48px);margin:-24px -24px 14px;max-height:300px;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+.vf{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;margin-top:14px}.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{text-align:center;padding:28px 16px;background:var(--card);border-top:1px solid var(--line);color:var(--mut);font-family:system-ui,sans-serif;font-size:.85rem}footer b{color:var(--acc)}
+body{background:radial-gradient(circle at 8% 0%,#ffd86b77,transparent 40%),radial-gradient(circle at 92% 8%,#ff6b9d66,transparent 40%),radial-gradient(circle at 85% 90%,#6be3c566,transparent 45%),radial-gradient(circle at 8% 88%,#a78bfa66,transparent 45%),var(--bg);background-attachment:fixed}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#ff7a3d,#d9254e,#6b2fa3,#0ea5a4,#ff7a3d);background-size:300% 300%;animation:gs 16s ease infinite;box-shadow:0 10px 30px rgba(217,37,78,.3)}@keyframes gs{50%{background-position:100% 50%}}
+header>*:not(.fl){position:relative;z-index:1}.fl{position:absolute;inset:0;pointer-events:none}.fl span{position:absolute;font-size:2.2rem;opacity:.35;animation:fy 7s ease-in-out infinite}@keyframes fy{50%{transform:translateY(-16px) rotate(10deg)}}
+.chip{border-width:2px}.chips .chip:nth-child(5n+1){--c:#ef4444}.chips .chip:nth-child(5n+2){--c:#f59e0b}.chips .chip:nth-child(5n+3){--c:#10b981}.chips .chip:nth-child(5n+4){--c:#3b82f6}.chips .chip:nth-child(5n+5){--c:#a855f7}.chip{border-color:var(--c,var(--line))}.chip.on{background:var(--c,var(--acc));border-color:var(--c,var(--acc))}
+.card{position:relative;border-top:5px solid hsl(var(--h,20) 80% 55%)}.card:hover{box-shadow:0 14px 32px hsl(var(--h,20) 80% 50%/.35)}
+.fv{position:absolute;top:10px;right:10px;z-index:2;border:0;background:rgba(255,255,255,.92);border-radius:50%;width:34px;height:34px;font-size:1.05rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sec{max-width:1000px;margin:14px auto 0;padding:0 16px;font-family:Georgia,serif;color:var(--acc)}
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff7a3d,#d9254e);color:#fff;font-size:1.3rem;cursor:pointer;display:none;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+footer{border-top:4px solid;border-image:linear-gradient(90deg,#ff7a3d,#d9254e,#6b2fa3,#0ea5a4) 1}
+@media print{body *{visibility:hidden}#box,#box *{visibility:visible}#box{position:absolute;left:0;top:0}.x,.vid{display:none!important}}
+</style></head><body>
+<nav><b>🌍 World on a Plate</b><span class="l">Recipes · Cuisines · Video guides</span><span id="mode">Loading…</span></nav>
+<header><h1>🌍 World on a Plate</h1><p>Recipes from every cuisine: ingredients, measurements &amp; video guides</p><div class="fl"><span style="left:6%;top:18%">🍕</span><span style="left:18%;top:68%;animation-delay:1s">🍜</span><span style="left:82%;top:20%;animation-delay:2s">🍣</span><span style="left:92%;top:62%;animation-delay:.5s">🍮</span><span style="left:48%;top:8%;animation-delay:3s">🌶️</span><span style="left:70%;top:75%;animation-delay:1.5s">🥑</span></div><div id="stats"></div><div id="hero"></div></header>
+<div class="bar"><input id="q" type="search" placeholder="Search a dish, ingredient or state…" autocomplete="off">
+<div class="chips" id="chips"></div></div>
+<h2 class="sec">🍴 Explore Recipes</h2><div id="grid"></div><p id="empty">No dishes found. Try another search.</p>
+<button id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button><footer><b>World on a Plate</b> — a global recipe library with ingredients, exact measurements and video guides.<br>© 2026 · Built with HTML, CSS &amp; JavaScript</footer>
+<div id="modal"><div class="box" id="box"></div></div>
+<script>
+const D=[
+{n:"Masala Dosa",e:"🥞",r:"South",s:"Tamil Nadu / Karnataka",v:1,t:"45 min + fermenting",sv:4,
+i:[[2,"cup","Dosa rice"],[.5,"cup","Urad dal"],[.5,"tsp","Fenugreek seeds"],[1,"tsp","Salt"],[4,"","Potatoes, boiled"],[2,"","Onions, sliced"],[1,"tsp","Mustard seeds"],[.5,"tsp","Turmeric"],[10,"","Curry leaves"],[3,"tbsp","Oil"]],
+st:["Soak rice, dal and fenugreek 6 hrs; grind to a smooth batter and ferment overnight.","Temper mustard and curry leaves in oil; add onions, turmeric and mashed potato with salt.","Spread batter thin on a hot tawa, drizzle oil and cook until crisp.","Fill with potato masala, fold and serve with chutney and sambar."],tip:"A hot tawa wiped with half an onion stops batter sticking."},
+{n:"Sambar",e:"🍲",r:"South",s:"Tamil Nadu",v:1,t:"40 min",sv:4,
+i:[[.5,"cup","Toor dal"],[1,"cup","Mixed vegetables"],[1,"tbsp","Sambar powder"],[1,"lemon-size","Tamarind, soaked"],[.5,"tsp","Turmeric"],[1,"tsp","Mustard seeds"],[2,"","Dry red chillies"],[8,"","Curry leaves"],[1,"tsp","Salt"],[1,"tbsp","Ghee or oil"]],
+st:["Pressure cook dal with turmeric until mushy; mash well.","Boil vegetables in tamarind water with sambar powder and salt.","Add dal and simmer 10 minutes.","Temper mustard, chillies and curry leaves in ghee; pour over."],tip:"Add a pinch of jaggery to balance the tamarind."},
+{n:"Chettinad Chicken Curry",e:"🍗",r:"South",s:"Tamil Nadu",v:0,t:"50 min",sv:4,
+i:[[500,"g","Chicken, curry cut"],[2,"","Onions, chopped"],[2,"","Tomatoes"],[1,"tbsp","Ginger-garlic paste"],[1,"tbsp","Black pepper, crushed"],[1,"tbsp","Coriander seeds"],[1,"tsp","Fennel seeds"],[.25,"cup","Grated coconut"],[3,"tbsp","Oil"],[1,"tsp","Salt"]],
+st:["Dry roast pepper, coriander, fennel and coconut; grind to a paste.","Fry onions in oil, add ginger-garlic paste, then tomatoes.","Add chicken and the ground masala; cook 5 minutes.","Add 1 cup water and simmer 25 minutes until thick."],tip:"Freshly crushed pepper is the signature Chettinad heat."},
+{n:"Hyderabadi Chicken Biryani",e:"🍚",r:"South",s:"Telangana",v:0,t:"1 hr 30 min",sv:4,
+i:[[2,"cup","Basmati rice"],[500,"g","Chicken"],[1,"cup","Curd"],[3,"","Onions, fried brown"],[2,"tbsp","Ginger-garlic paste"],[2,"tsp","Biryani masala"],[.25,"cup","Mint and coriander"],[2,"tbsp","Ghee"],[1,"pinch","Saffron in warm milk"],[2,"tsp","Salt"]],
+st:["Marinate chicken with curd, spices, half the fried onions and herbs for 1 hr.","Par-boil rice with whole spices until 70% done.","Layer chicken, then rice, then onions, saffron milk and ghee.","Seal the pot and cook on low (dum) for 30 minutes."],tip:"Seal the lid with dough to trap all the steam."},
+{n:"Butter Chicken",e:"🧈",r:"North",s:"Punjab / Delhi",v:0,t:"50 min",sv:4,
+i:[[500,"g","Chicken, boneless"],[.5,"cup","Curd"],[4,"","Tomatoes, pureed"],[3,"tbsp","Butter"],[.5,"cup","Cream"],[1,"tbsp","Ginger-garlic paste"],[1,"tbsp","Kashmiri chilli powder"],[1,"tsp","Garam masala"],[1,"tbsp","Kasuri methi"],[1,"tsp","Salt"]],
+st:["Marinate chicken in curd, chilli and ginger-garlic for 30 minutes; grill or pan-sear.","Cook tomato puree in butter 15 minutes until oil separates.","Add garam masala, salt and chicken; simmer 10 minutes.","Stir in cream and crushed kasuri methi."],tip:"Strain the gravy for a restaurant-smooth finish."},
+{n:"Chole (Chickpea Curry)",e:"🫘",r:"North",s:"Punjab",v:1,t:"1 hr",sv:4,
+i:[[1.5,"cup","Chickpeas, soaked overnight"],[2,"","Onions"],[2,"","Tomatoes"],[1,"tbsp","Ginger-garlic paste"],[2,"tbsp","Chole masala"],[1,"","Tea bag (for colour)"],[3,"tbsp","Oil"],[1,"tsp","Salt"],[1,"tsp","Amchur"]],
+st:["Pressure cook chickpeas with tea bag and salt for 6 whistles.","Fry onions, ginger-garlic, then tomatoes until soft.","Add chole masala and chickpeas with a little cooking water.","Simmer 15 minutes; finish with amchur."],tip:"Mash a few chickpeas to thicken the gravy naturally."},
+{n:"Dal Tadka",e:"🥣",r:"North",s:"Across North India",v:1,t:"35 min",sv:4,
+i:[[1,"cup","Toor and moong dal, mixed"],[.5,"tsp","Turmeric"],[1,"","Onion"],[1,"","Tomato"],[1,"tsp","Cumin seeds"],[3,"","Garlic cloves, sliced"],[2,"","Dry red chillies"],[2,"tbsp","Ghee"],[1,"tsp","Salt"]],
+st:["Pressure cook dal with turmeric and salt; whisk smooth.","Saute onion and tomato; add to the dal and simmer 5 minutes.","Heat ghee; fry cumin, garlic and chillies until golden.","Pour tadka over the dal and serve hot."],tip:"Add the tadka at the very end for the best aroma."},
+{n:"Pav Bhaji",e:"🍞",r:"West",s:"Maharashtra",v:1,t:"40 min",sv:4,
+i:[[3,"","Potatoes"],[1,"cup","Cauliflower"],[.5,"cup","Green peas"],[2,"","Tomatoes"],[1,"","Capsicum"],[2,"tbsp","Pav bhaji masala"],[3,"tbsp","Butter"],[8,"","Pav buns"],[1,"tsp","Salt"]],
+st:["Boil potatoes, cauliflower and peas until soft.","Saute onion, capsicum and tomatoes in butter; add masala.","Add boiled vegetables and mash thoroughly while cooking.","Toast pav in butter and serve with onion and lemon."],tip:"Keep mashing as it cooks for that street-style texture."},
+{n:"Khaman Dhokla",e:"🟨",r:"West",s:"Gujarat",v:1,t:"30 min",sv:4,
+i:[[1,"cup","Besan (gram flour)"],[1,"tbsp","Semolina"],[1,"tsp","Ginger-green chilli paste"],[1,"tsp","Sugar"],[1,"tsp","Lemon juice"],[1,"tsp","Eno fruit salt"],[1,"tsp","Mustard seeds"],[1,"tsp","Salt"]],
+st:["Whisk besan, semolina, paste, sugar, salt and lemon with 1 cup water.","Stir in Eno just before steaming.","Pour into a greased plate; steam 15 minutes.","Temper mustard and curry leaves; pour over cut pieces."],tip:"Do not over-stir after adding Eno or it will turn dense."},
+{n:"Macher Jhol (Bengali Fish Curry)",e:"🐟",r:"East",s:"West Bengal",v:0,t:"35 min",sv:4,
+i:[[500,"g","Rohu or any fish, steaks"],[2,"","Potatoes, quartered"],[1,"tsp","Turmeric"],[1,"tsp","Cumin powder"],[1,"tsp","Nigella seeds"],[2,"","Green chillies"],[4,"tbsp","Mustard oil"],[1,"tsp","Salt"]],
+st:["Marinate fish with turmeric and salt; fry lightly in mustard oil.","Temper nigella seeds, add potatoes and spices.","Add 2 cups water, boil 10 minutes.","Add fish and chillies; simmer 8 minutes."],tip:"Good mustard oil gives the authentic Bengali bite."},
+{n:"Kerala Appam",e:"🥥",r:"South",s:"Kerala",v:1,t:"30 min + fermenting",sv:4,
+i:[[2,"cup","Raw rice, soaked"],[.5,"cup","Grated coconut"],[.25,"cup","Cooked rice"],[1,"tsp","Sugar"],[.5,"tsp","Yeast"],[1,"tsp","Salt"]],
+st:["Grind rice, coconut and cooked rice to a smooth batter.","Add yeast, sugar and salt; ferment 8 hours.","Pour a ladle into a hot appam pan and swirl.","Cover and cook until the centre is soft and edges crisp."],tip:"Serve with vegetable stew or coconut milk."},
+{n:"Margherita Pizza",e:"🍕",r:"Italian",s:"Italy",v:1,t:"1 hr 30 min",sv:4,i:[[500,"g","Pizza flour (00)"],[325,"ml","Warm water"],[7,"g","Dry yeast"],[1,"tsp","Salt"],[1,"cup","Crushed tomatoes"],[200,"g","Fresh mozzarella"],[10,"","Basil leaves"]],st:["Mix flour, water, yeast and salt; knead 10 min and rest 1 hr.","Stretch dough thin; spread tomatoes.","Top with mozzarella; bake at 250°C for 8-10 min.","Finish with fresh basil and olive oil."],tip:"The hotter your oven, the better the crust."},
+{n:"Spaghetti Carbonara",e:"🍝",r:"Italian",s:"Italy",v:0,t:"25 min",sv:4,i:[[400,"g","Spaghetti"],[150,"g","Guanciale or bacon"],[4,"","Egg yolks"],[1,"","Whole egg"],[60,"g","Pecorino, grated"],[1,"tsp","Black pepper"]],st:["Boil pasta in salted water; save 1 cup of the water.","Crisp the guanciale in a pan.","Whisk yolks, egg, cheese and pepper.","Toss hot pasta off the heat with the egg mix and splash of pasta water."],tip:"Never add cream; the starchy water makes it silky."},
+{n:"Pad Thai",e:"🍜",r:"Asian",s:"Thailand",v:0,t:"30 min",sv:2,i:[[200,"g","Rice noodles"],[150,"g","Shrimp or tofu"],[2,"","Eggs"],[3,"tbsp","Tamarind paste"],[2,"tbsp","Fish sauce"],[2,"tbsp","Palm sugar"],[.5,"cup","Bean sprouts"],[.25,"cup","Crushed peanuts"]],st:["Soak noodles in warm water until pliable.","Mix tamarind, fish sauce and sugar into a sauce.","Stir-fry shrimp, push aside, scramble eggs, add noodles and sauce.","Toss in sprouts; top with peanuts and lime."],tip:"Cook in small batches on very high heat."},
+{n:"Sushi Maki Rolls",e:"🍣",r:"Asian",s:"Japan",v:1,t:"50 min",sv:4,i:[[2,"cup","Sushi rice"],[3,"tbsp","Rice vinegar"],[1,"tbsp","Sugar"],[1,"tsp","Salt"],[4,"","Nori sheets"],[1,"","Cucumber, strips"],[1,"","Avocado, sliced"]],st:["Cook rice; fold in vinegar, sugar and salt; cool.","Spread rice on nori leaving a 2 cm edge.","Add fillings and roll tightly with a bamboo mat.","Slice with a wet sharp knife; serve with soy and wasabi."],tip:"Wet your fingers so the rice doesn't stick."},
+{n:"Falafel",e:"🧆",r:"Middle East",s:"Lebanon / Egypt",v:1,t:"40 min + soaking",sv:4,i:[[1.5,"cup","Dried chickpeas, soaked overnight"],[1,"","Onion"],[4,"","Garlic cloves"],[1,"cup","Parsley and coriander"],[2,"tsp","Cumin"],[1,"tsp","Salt"],[2,"cup","Oil for frying"]],st:["Blitz everything except oil to a coarse mix.","Chill 30 min and shape into balls.","Deep fry at 180°C until deep golden.","Serve in pita with tahini and salad."],tip:"Use soaked, not canned, chickpeas."},
+{n:"Shakshuka",e:"🍳",r:"Middle East",s:"Tunisia / Israel",v:1,t:"30 min",sv:2,i:[[4,"","Eggs"],[1,"","Onion"],[1,"","Red pepper"],[400,"g","Chopped tomatoes"],[2,"tsp","Paprika"],[1,"tsp","Cumin"],[2,"tbsp","Olive oil"]],st:["Soften onion and pepper in oil.","Add spices and tomatoes; simmer 10 min.","Make wells and crack in the eggs.","Cover and cook until whites are set."],tip:"Serve straight from the pan with bread."},
+{n:"Chicken Tacos",e:"🌮",r:"Americas",s:"Mexico",v:0,t:"30 min",sv:4,i:[[500,"g","Chicken thigh"],[2,"tbsp","Taco spice mix"],[8,"","Small tortillas"],[1,"","Onion, diced"],[.5,"cup","Coriander"],[2,"","Limes"],[.5,"cup","Salsa"]],st:["Season chicken with spices and lime juice.","Pan-cook 6 min per side; slice.","Warm tortillas on a dry pan.","Fill with chicken, onion, coriander and salsa."],tip:"Char the tortillas slightly for flavour."},
+{n:"Classic Beef Burger",e:"🍔",r:"Americas",s:"USA",v:0,t:"25 min",sv:4,i:[[600,"g","Minced beef (20% fat)"],[1,"tsp","Salt"],[.5,"tsp","Black pepper"],[4,"","Burger buns"],[4,"","Cheese slices"],[1,"","Tomato"],[4,"","Lettuce leaves"]],st:["Shape beef into 4 patties; season outside only.","Sear on a hot pan 3-4 min per side.","Top with cheese to melt.","Toast buns and assemble."],tip:"Don't press the patty while cooking."},
+{n:"Spanish Tortilla",e:"🥔",r:"Europe",s:"Spain",v:1,t:"40 min",sv:4,i:[[4,"","Potatoes, thin slices"],[1,"","Onion"],[6,"","Eggs"],[.5,"cup","Olive oil"],[1,"tsp","Salt"]],st:["Slowly fry potato and onion in oil until soft.","Mix with beaten eggs and salt.","Cook in a pan until half set; flip using a plate.","Cook 3 more minutes; rest before slicing."],tip:"Keep the centre slightly soft."},
+{n:"Greek Salad",e:"🥗",r:"Europe",s:"Greece",v:1,t:"10 min",sv:4,i:[[4,"","Tomatoes"],[1,"","Cucumber"],[1,"","Red onion"],[200,"g","Feta"],[.5,"cup","Kalamata olives"],[4,"tbsp","Olive oil"],[1,"tsp","Dried oregano"]],st:["Cut vegetables into chunky pieces.","Add olives and onion.","Top with a slab of feta.","Drizzle oil and sprinkle oregano."],tip:"Use ripe tomatoes; nothing else saves it."},
+{n:"Jollof Rice",e:"🍅",r:"Africa",s:"Nigeria / Ghana",v:1,t:"55 min",sv:4,i:[[2,"cup","Long-grain rice"],[4,"","Tomatoes"],[2,"","Red peppers"],[1,"","Scotch bonnet"],[2,"","Onions"],[3,"tbsp","Tomato paste"],[.25,"cup","Oil"],[1.5,"cup","Stock"]],st:["Blend tomatoes, peppers and half the onion.","Fry paste with tomato paste until thick and dark.","Add rice and stock; stir once.","Cover tightly and steam on low for 30 min."],tip:"The slightly smoky bottom layer is prized."},
+{n:"Tiramisu",e:"🍰",r:"Dessert",s:"Italy",v:1,t:"30 min + chilling",sv:6,i:[[3,"","Egg yolks"],[75,"g","Sugar"],[250,"g","Mascarpone"],[200,"ml","Whipping cream"],[200,"ml","Strong coffee, cooled"],[200,"g","Ladyfinger biscuits"],[2,"tbsp","Cocoa powder"]],st:["Whisk yolks and sugar; fold in mascarpone.","Fold in whipped cream.","Dip biscuits in coffee; layer with cream.","Chill 6 hrs; dust with cocoa."],tip:"Dip the biscuits quickly or they go soggy."},
+{n:"Gulab Jamun",e:"🍩",r:"Dessert",s:"Across India",v:1,t:"45 min",sv:4,
+i:[[1,"cup","Milk powder"],[.25,"cup","Maida"],[.5,"tsp","Baking soda"],[3,"tbsp","Milk"],[1.5,"cup","Sugar"],[1.5,"cup","Water"],[3,"","Cardamom pods"],[2,"cup","Ghee or oil, for frying"]],
+st:["Boil sugar, water and cardamom into a one-string syrup.","Knead milk powder, maida, soda and milk into a soft dough.","Shape smooth cracks-free balls.","Fry on low heat until golden; soak in warm syrup 1 hr."],tip:"Low heat is key, so the centre cooks through."}
+];
+let reg="All",qq="";const g=d=>["South","North","West","East"].includes(d.r)?"India":d.r;
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
+function tf(k){const n=D[k].n;fav.has(n)?fav.delete(n):fav.add(n);try{localStorage.setItem("fav",JSON.stringify([...fav]))}catch(e){}draw()}const $=id=>document.getElementById(id);
+const fmt=x=>{x=Math.round(x*100)/100;const f={.25:"¼",.5:"½",.75:"¾"},w=Math.floor(x),d=Math.round((x-w)*100)/100;return f[d]?(w?w+" ":"")+f[d]:String(x)};
+$("chips").innerHTML=["All","Favorites","Veg","India","Italian","Asian","Middle East","Americas","Europe","Africa","Dessert"].map(c=>`<button class="chip${c=="All"?" on":""}" data-r="${c}">${c}</button>`).join("");
+$("chips").onclick=e=>{if(!e.target.dataset.r)return;reg=e.target.dataset.r;[...$("chips").children].forEach(b=>b.classList.toggle("on",b.dataset.r==reg));draw()};
+$("q").oninput=e=>{qq=e.target.value.toLowerCase();draw()};
+function draw(){const l=D.map((d,k)=>[d,k]).filter(([d])=>(reg=="All"||(reg=="Favorites"?fav.has(d.n):reg=="Veg"?d.v:g(d)==reg))&&(d.n+d.s+d.i.map(x=>x[2]).join()).toLowerCase().includes(qq));
+$("grid").innerHTML=l.map(([d,k])=>`<div class="card" style="--h:${k*47%360}" onclick="openD(${k})"><button class="fv" aria-label="Favorite" onclick="event.stopPropagation();tf(${k})">${fav.has(d.n)?"❤️":"🤍"}</button>${d.img?`<img class="ph" loading="lazy" src="${d.img.includes('themealdb')?d.img+'/preview':d.img}" alt="">`:`<div class="em">${d.e}</div>`}<h3><span class="${d.v?"veg":"nv"}"></span>${d.n}</h3><div class="meta">${d.s}<br>⏱ ${d.t}</div></div>`).join("");
+$("empty").style.display=l.length?"none":"block"}
+let cur=0,srv=4;
+function openD(k){cur=k;srv=D[k].sv;show();$("modal").style.display="flex"}
+function show(){const d=D[cur],m=srv/d.sv;
+$("box").innerHTML=`<button class="x" onclick="closeD()" aria-label="Close">×</button>${d.img?`<img class="hi" src="${d.img}" alt="">`:`<div class="em">${d.e}</div>`}<h2>${d.n}</h2><div class="meta">${d.s} · ⏱ ${d.t} · ${d.v?"Vegetarian":"Non-vegetarian"}</div>
+<div class="sv">Servings <button onclick="srv=Math.max(1,srv-1);show()">−</button><b>${srv}</b><button onclick="srv++;show()">+</button></div>
+<h4>Ingredients &amp; measurements</h4><table>${d.i.map(x=>`<tr><td>${typeof x[0]=="number"?fmt(x[0]*m):x[0]} ${x[1]}</td><td>${x[2]}</td></tr>`).join("")}</table>
+<h4>Method</h4><ol>${d.st.map(s=>`<li>${s}</li>`).join("")}</ol>${d.tip?`<div class="tip">💡 Tip: ${d.tip}</div>`:""}${d.yt?`<div class="vf"><iframe src="${d.yt}" allowfullscreen loading="lazy"></iframe></div>`:""}
+<a class="vid" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(d.n+" recipe")}">▶ Watch video recipe</a> <button class="vid" style="border:0;cursor:pointer;margin-left:6px" onclick="window.print()">🖨 Print</button>`}
+function closeD(){$("modal").style.display="none"}
+$("modal").onclick=e=>{if(e.target.id=="modal")closeD()};
+document.onkeydown=e=>{if(e.key=="Escape")closeD()};
+draw();
+const cs=new Set(D.map(d=>d.s.split(" / ")[0])),h=new Date().getDate()%D.length;
+function tick(){$("stats").innerHTML=`<span><i class="dot"></i>Live ${new Date().toLocaleTimeString()}</span><span>🍽 ${D.length} recipes</span><span>🌐 ${new Set(D.map(d=>d.s.split(" / ")[0])).size} cuisines</span>`}
+tick();setInterval(tick,1000);
+$("hero").innerHTML=`<div>⭐ Dish of the day</div><b>${D[h].e} ${D[h].n}</b><div>${D[h].s} · ${D[h].t}</div>`;$("hero").onclick=()=>openD(h);
+const AM={Chinese:"Asian",Filipino:"Asian",Japanese:"Asian",Malaysian:"Asian",Thai:"Asian",Vietnamese:"Asian",Indonesian:"Asian",Turkish:"Middle East",Egyptian:"Africa",Kenyan:"Africa",Moroccan:"Africa",Tunisian:"Africa",American:"Americas",Canadian:"Americas",Jamaican:"Americas",Mexican:"Americas",Uruguayan:"Americas",Italian:"Italian",Indian:"India"};
+function pq(s){s=(s||"").trim();const m=s.match(/^(\d+\s\d\/\d|\d+\/\d+|\d*\.?\d+)\s*(.*)$/);if(!m)return[s,""];let v=0;m[1].split(" ").forEach(x=>{const f=x.split("/");v+=f.length>1?f[0]/f[1]:+x});return[v,m[2]]}
+async function live(){const ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000),md=$("mode");
+try{const rs=await Promise.all("abcdefghjkmpst".split("").map(c=>fetch("https://www.themealdb.com/api/json/v1/1/search.php?f="+c,{signal:ac.signal}).then(r=>r.json())));clearTimeout(to);
+const have=new Set(D.map(d=>d.n.toLowerCase()));let n=0;
+rs.flatMap(r=>r.meals||[]).forEach(m=>{if(have.has(m.strMeal.toLowerCase()))return;have.add(m.strMeal.toLowerCase());
+const i=[];for(let k=1;k<=20;k++){const nm=(m["strIngredient"+k]||"").trim();if(!nm)continue;const q=pq(m["strMeasure"+k]);i.push(typeof q[0]=="number"?[q[0],q[1],nm]:[(m["strMeasure"+k]||"").trim()||"As needed","",nm])}
+D.push({n:m.strMeal,e:"🍽",r:m.strCategory=="Dessert"?"Dessert":(AM[m.strArea]||"Europe"),s:m.strArea,v:/Vegetarian|Vegan|Dessert|Starter|Side/.test(m.strCategory)?1:0,t:m.strCategory,sv:4,i,st:(m.strInstructions||"").split(/\r?\n/).map(x=>x.trim()).filter(x=>x.length>3),img:m.strMealThumb,yt:m.strYoutube?m.strYoutube.replace("watch?v=","embed/"):""});n++});
+md.innerHTML="<i class='dot' style='background:#2e9e44'></i>Live: "+D.length+" recipes";draw();tick()}
+catch(e){md.textContent="Built-in library: "+D.length+" recipes"}}
+async function photos(){const get=async u=>{try{return await(await fetch(u)).json()}catch(e){return null}};let c=0;
+const one=async d=>{if(d.img)return;const nm=d.n.replace(/\(.*\)/,"").trim();
+let r=await get("https://www.themealdb.com/api/json/v1/1/search.php?s="+encodeURIComponent(nm));let u=r&&r.meals&&r.meals[0]&&r.meals[0].strMealThumb;
+if(!u){r=await get("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(nm+" dish")+"&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=700&format=json&origin=*");const p=r&&r.query&&Object.values(r.query.pages)[0];u=p&&p.thumbnail&&p.thumbnail.source}
+if(u){d.img=u;if(++c%4==0)draw()}};
+const q=D.filter(d=>!d.img);for(let i=0;i<q.length;i+=6)await Promise.all(q.slice(i,i+6).map(one));draw()}
+addEventListener("scroll",()=>{$("top").style.display=scrollY>400?"block":"none"});
+live().then(photos);
+</script></body></html>
